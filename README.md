@@ -1,85 +1,176 @@
 # AI-Powered SOC Threat Intelligence Agent
 
-Ingest security logs, detect threats with **deterministic, explainable rules**, correlate detections into
-**incidents**, enrich them with **RAG over a threat-intelligence knowledge base**, have **Gemini** explain them,
-chat with an investigation assistant, and export **Markdown/PDF incident reports** - all in a React SOC dashboard.
+An AI-assisted Security Operations Center (SOC) platform for security log analysis, threat detection, incident investigation and threat intelligence retrieval.
 
-**Key principle:** the detection engine never asks an LLM whether an attack happened. Rules decide, using evidence
-from real events: exact event IDs, thresholds, observed values and severity-calculation steps are stored with every
-detection. Gemini only explains and contextualises. No Gemini key? The app runs in a clearly **labelled MOCK mode**.
+The application combines deterministic detection rules with Retrieval-Augmented Generation (RAG) and Google Gemini to help analysts investigate suspicious security activity.
+
+## Features
+
+- **Log Ingestion:** Import CSV and JSON security logs, with parsing, normalisation and dataset management.
+- **Threat Detection:** Rule-based detection of suspicious activity, including brute-force attempts, password spraying and network scanning.
+- **Incident Management:** Group detections into incidents, assign severity, track investigation status and maintain analyst notes.
+- **Threat Intelligence (RAG):** Index threat intelligence documents and retrieve relevant information through semantic search.
+- **AI Investigation:** Use Gemini to explain detections, analyse incidents and suggest investigation steps using supporting evidence.
+- **Incident Reports:** Generate structured incident reports in downloadable formats.
+- **SOC Dashboard:** Monitor security events, detections, incidents and severity distributions through a React interface.
+- **Offline Fallback:** Mock analysis mode for environments where Gemini API access is unavailable.
+
+## Technology Stack
+
+| Component | Technologies |
+|---|---|
+| Frontend | React.js, Tailwind CSS, Vite, Recharts |
+| Backend | Python, FastAPI, Pydantic |
+| Database | SQLite, SQLAlchemy |
+| Vector Database | ChromaDB |
+| AI & RAG | Google Gemini API, LangChain |
+| Reports | ReportLab |
 
 ## Architecture
 
+```text
+                React Dashboard
+                       |
+                       v
+                  FastAPI Backend
+                       |
+          +------------+------------+
+          |            |            |
+          v            v            v
+      Log Engine   Detection     Incident
+      & Parser      Engine      Management
+                       |
+                       v
+                AI Investigation
+                       |
+              +--------+--------+
+              |                 |
+              v                 v
+          Gemini API       ChromaDB
+                           + RAG
+              |
+              v
+         Incident Reports
 ```
-Logs (CSV/JSON) -> parse/normalise -> SQLite (LogEvent)
-   -> detection engine (9 rules) -> Detection (evidence, thresholds, reasoning, severity steps)
-   -> correlation by (category, source) -> Incident (+ status history, notes)
-   -> RAG: ChromaDB over data/knowledge_base/*.md (local hashing embeddings, or Gemini embeddings)
-   -> analysis: Gemini via LangChain (structured output, Pydantic-validated) | offline MOCK
-   -> chat assistant, Markdown/PDF reports, dashboard
+
+## Project Structure
+
+```text
+AISOC/
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   ├── core/
+│   │   ├── database/
+│   │   ├── detection/
+│   │   ├── ingestion/
+│   │   ├── llm/
+│   │   ├── models/
+│   │   ├── reports/
+│   │   └── services/
+│   ├── data/
+│   ├── scripts/
+│   ├── tests/
+│   ├── .env.example
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── src/
+│   ├── .env.example
+│   ├── package.json
+│   └── vite.config.js
+│
+├── .gitignore
+└── README.md
 ```
 
-| Rule id | Detects | Category |
-|---|---|---|
-| `brute_force` | >=10 failures/5 min per (IP, user); Critical if followed by a success | Credential Access |
-| `success_after_failures` | success within 10 min after >=5 failures | Credential Access |
-| `repeated_failed_login` | 5-9 failures in 10 min | Credential Access |
-| `password_spraying` | one IP failing against >=5 distinct users in 10 min | Credential Access |
-| `unusual_auth` | off-hours success from an IP not in the user's business-hours baseline | Suspicious Login |
-| `port_scan` | >=15 distinct ports or >=10 distinct hosts in 60 s | Reconnaissance |
-| `suspicious_ip` | >=25 denies in 10 min, <=3 ports, no allows (external source) | Suspicious Network Activity |
-| `unusual_traffic` | >=500 MB internal->external in 1 h (Critical at >=1 GB) | Data Exfiltration |
-| `privilege_escalation` | >=2 of sudo-to-root / account created / privileged-group add by one user in 30 min | Privilege Escalation |
+## Getting Started
 
-Thresholds are constants at the top of `backend/app/detection/rules/*.py`. The demo datasets contain seeded attacks,
-benign baselines and just-below-threshold cases (`backend/data/sample_logs/manifest.json`); the test suite uses that
-manifest as an oracle.
+### Prerequisites
 
-## Run it
+- Python 3.12+
+- Node.js and npm
+- Git
 
-### Backend (Python 3.12+)
-```powershell
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Prajjwal-V-Harave/AI-SOC-Threat-Intelligence-Agent.git
+
+cd AI-SOC-Threat-Intelligence-Agent
+```
+
+### 2. Set up the backend
+
+```bash
 cd backend
-python -m venv .venv
-.venv\Scripts\Activate.ps1          # macOS/Linux: source .venv/bin/activate
-pip install -r requirements-dev.txt
-copy .env.example .env              # macOS/Linux: cp .env.example .env
-uvicorn app.main:app --reload --port 8000
-```
-API docs: http://127.0.0.1:8000/docs
 
-### Frontend (Node 18+)
+py -3.12 -m venv .venv
+```
+
+Activate the virtual environment:
+
+**Windows PowerShell**
 ```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Create the environment file:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Configure the required environment variables in `backend/.env`. Add your Gemini API key if you want to use live AI analysis.
+
+Start the backend:
+
+```bash
+python -m uvicorn app.main:app --reload --port 8000
+```
+
+Backend API documentation:
+
+http://127.0.0.1:8000/docs
+
+### 3. Set up the frontend
+
+Open a second terminal:
+
+```bash
 cd frontend
+
 npm install
-npm run dev                          # http://localhost:5173 (proxies /api to :8000)
+npm run dev
 ```
-Open the dashboard and click **Load demo & run detection**.
 
-### Enable Gemini (optional)
-Put `GEMINI_API_KEY=...` in `backend/.env` and restart; `/api/v1/health` then reports `analysis_mode: gemini`.
-If Gemini fails at request time (network, quota, bad output) that request falls back to labelled MOCK output; if
-Gemini embeddings fail, the knowledge base falls back to local embeddings. `FORCE_MOCK_ANALYSIS=true` forces offline mode.
+Open the local URL printed by Vite in your terminal.
 
-## Tests
-```powershell
-cd backend ; python -m pytest            # backend unit + integration
-cd frontend ; npm run build              # frontend build check
-```
-Gemini calls are tested with a fake LangChain model. **A live Gemini call has not been exercised.**
+## Demo Workflow
 
-## Main API (prefix `/api/v1`)
-- `POST /demo/run` - load demo logs, detect, analyse (idempotent)
-- `POST /logs/upload`, `POST /logs/demo`, `GET|DELETE /logs/datasets[/{id}]`, `GET /logs/datasets/{id}/events[/{event_id}]`
-- `POST /detections/run/{dataset_id}`, `GET /detections`, `GET /detections/{id}`, `GET /detections/rules`
-- `GET /incidents`, `GET /incidents/{id}`, `PATCH /incidents/{id}/status`, `POST /incidents/{id}/notes`
-- `POST /incidents/{id}/analyze`, `POST /incidents/{id}/chat`
-- `POST /incidents/{id}/reports?format=md|pdf`, `GET /incidents/{id}/reports/{rid}/download`
-- `GET /dashboard/summary`, `GET /knowledge/stats`, `GET /knowledge/search?q=`
+1. Launch the backend and frontend.
+2. Import the bundled sample security log datasets.
+3. Execute the detection engine.
+4. Review generated detections and associated incidents.
+5. Inspect supporting security events.
+6. Retrieve relevant threat intelligence.
+7. Generate AI-assisted investigation summaries.
+8. Generate incident reports.
 
-## Known limitations
-- No authentication or multi-user support (single-analyst local tool; CORS limited to the dev origins).
-- Correlation is per dataset by (category, source IP or user); no cross-dataset or kill-chain correlation yet.
-- Rules assume UTC timestamps and a fixed 07:00-19:00 UTC "business hours" window.
-- Schema is created with `create_all` (no Alembic migrations).
-- Not verified on Windows; the commands above are written for it but untested there.
+## Configuration
+
+Backend and frontend environment-variable templates are provided in their respective `.env.example` files.
+
+- Gemini API credentials should remain in the backend environment.
+- Never commit actual API keys or `.env` files.
+- AI analysis can use the available mock fallback when Gemini is not configured.
+
+## License
+
+This project is developed for educational, research and portfolio purposes.
