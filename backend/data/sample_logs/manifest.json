@@ -1,0 +1,159 @@
+{
+  "description": "Bundled sample datasets (synthetic; RFC 5737 documentation IPs only).",
+  "reference_date": "2026-03-10",
+  "datasets": [
+    {
+      "file": "auth.csv",
+      "name": "Demo - Authentication logs",
+      "log_type": "auth",
+      "events": 84,
+      "scenarios": [
+        {
+          "id": "AUTH-BRUTE-01",
+          "rule": "brute_force",
+          "src_ip": "203.0.113.50",
+          "username": "admin",
+          "failures": 25,
+          "followed_by_success": true,
+          "expected_severity_hint": "Critical"
+        },
+        {
+          "id": "AUTH-SPRAY-01",
+          "rule": "password_spraying",
+          "src_ip": "198.51.100.23",
+          "distinct_users": 8,
+          "failures": 8
+        },
+        {
+          "id": "AUTH-REPEAT-01",
+          "rule": "repeated_failed_login",
+          "src_ip": "10.0.1.12",
+          "username": "bob",
+          "failures": 6
+        },
+        {
+          "id": "AUTH-BOUNDARY-01",
+          "rule": "repeated_failed_login",
+          "src_ip": "192.0.2.44",
+          "username": "svc_backup",
+          "failures": 9,
+          "note": "just below the brute-force threshold of 10; must NOT be classed as brute force"
+        },
+        {
+          "id": "AUTH-UNUSUAL-01",
+          "rule": "unusual_auth",
+          "src_ip": "192.0.2.99",
+          "username": "carol",
+          "note": "off-hours success from a first-seen IP"
+        },
+        {
+          "id": "AUTH-FP-01",
+          "rule": "none",
+          "username": "alice",
+          "note": "1 failure then success: benign"
+        },
+        {
+          "id": "AUTH-FP-02",
+          "rule": "none",
+          "username": "carol",
+          "note": "2 failures then success: benign"
+        }
+      ]
+    },
+    {
+      "file": "firewall.csv",
+      "name": "Demo - Firewall logs",
+      "log_type": "firewall",
+      "events": 306,
+      "scenarios": [
+        {
+          "id": "FW-SCAN-01",
+          "rule": "port_scan",
+          "src_ip": "203.0.113.77",
+          "distinct_ports": 40,
+          "window_seconds": 20
+        },
+        {
+          "id": "FW-SWEEP-01",
+          "rule": "port_scan",
+          "src_ip": "203.0.113.88",
+          "distinct_hosts": 12,
+          "window_seconds": 30
+        },
+        {
+          "id": "FW-SUSIP-01",
+          "rule": "suspicious_ip",
+          "src_ip": "198.51.100.200",
+          "denies": 30,
+          "allows": 0,
+          "distinct_ports": 1
+        },
+        {
+          "id": "FW-FP-01",
+          "rule": "none",
+          "src_ip": "10.0.1.5",
+          "note": "120 connections to a single port: benign, not a scan"
+        },
+        {
+          "id": "FW-FP-02",
+          "rule": "none",
+          "src_ip": "10.0.1.6",
+          "distinct_ports": 14,
+          "note": "14 ports in 60 s: just below the 15-port threshold"
+        }
+      ]
+    },
+    {
+      "file": "network.json",
+      "name": "Demo - Network traffic logs",
+      "log_type": "network",
+      "events": 135,
+      "scenarios": [
+        {
+          "id": "NET-EXFIL-01",
+          "rule": "unusual_traffic",
+          "src_ip": "10.0.1.34",
+          "dst_ip": "203.0.113.9",
+          "flows": 3,
+          "total_bytes_sent": 1935000000
+        },
+        {
+          "id": "NET-FP-01",
+          "rule": "none",
+          "src_ip": "10.0.3.5",
+          "note": "large internal-to-internal nightly backup: benign"
+        }
+      ]
+    },
+    {
+      "file": "system.json",
+      "name": "Demo - System event logs",
+      "log_type": "system",
+      "events": 47,
+      "scenarios": [
+        {
+          "id": "SYS-PRIVESC-01",
+          "rule": "privilege_escalation",
+          "username": "dave",
+          "events": [
+            "sudo to root",
+            "account created",
+            "added to Administrators"
+          ]
+        },
+        {
+          "id": "SYS-FP-01",
+          "rule": "none",
+          "username": "SYSTEM",
+          "note": "event 4672 for SYSTEM is routine and benign"
+        },
+        {
+          "id": "SYS-FP-02",
+          "rule": "none",
+          "username": "admin",
+          "note": "admin sudo during business hours: low-risk at most"
+        }
+      ]
+    }
+  ]
+}

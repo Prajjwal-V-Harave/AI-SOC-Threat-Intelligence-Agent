@@ -1,0 +1,378 @@
+[
+ {
+  "timestamp": 1773101578,
+  "host": "web01",
+  "event_id": 1001,
+  "event_type": "package_update",
+  "username": "root",
+  "message": "Package index refreshed"
+ },
+ {
+  "timestamp": 1773102079,
+  "host": "db01",
+  "event_id": 1001,
+  "event_type": "package_update",
+  "username": "root",
+  "message": "Package index refreshed"
+ },
+ {
+  "timestamp": 1773105209,
+  "host": "dc01",
+  "event_id": 1001,
+  "event_type": "package_update",
+  "username": "root",
+  "message": "Package index refreshed"
+ },
+ {
+  "timestamp": 1773111911,
+  "host": "web01",
+  "event_id": 4670,
+  "event_type": "sudo",
+  "username": "dave",
+  "message": "dave : TTY=pts/0 ; USER=root ; COMMAND=/bin/bash"
+ },
+ {
+  "timestamp": 1773111962,
+  "host": "dc01",
+  "event_id": 4720,
+  "event_type": "account_created",
+  "username": "dave",
+  "message": "User account 'mallory' created by dave"
+ },
+ {
+  "timestamp": 1773112000,
+  "host": "dc01",
+  "event_id": 4732,
+  "event_type": "group_member_added",
+  "username": "dave",
+  "message": "Member 'mallory' added to group 'Administrators' by dave"
+ },
+ {
+  "timestamp": 1773112086,
+  "host": "web01",
+  "event_id": 1000,
+  "event_type": "cron_job",
+  "username": "root",
+  "message": "Scheduled job completed"
+ },
+ {
+  "timestamp": 1773112374,
+  "host": "dc01",
+  "event_id": 1001,
+  "event_type": "package_update",
+  "username": "root",
+  "message": "Package index refreshed"
+ },
+ {
+  "timestamp": 1773115452,
+  "host": "web01",
+  "event_id": 1000,
+  "event_type": "cron_job",
+  "username": "root",
+  "message": "Scheduled job completed"
+ },
+ {
+  "timestamp": 1773116975,
+  "host": "web01",
+  "event_id": 1000,
+  "event_type": "cron_job",
+  "username": "root",
+  "message": "Scheduled job completed"
+ },
+ {
+  "timestamp": 1773117962,
+  "host": "db01",
+  "event_id": 7036,
+  "event_type": "service_state_change",
+  "username": "SYSTEM",
+  "message": "Service entered the running state"
+ },
+ {
+  "timestamp": 1773119409,
+  "host": "dc01",
+  "event_id": 7036,
+  "event_type": "service_state_change",
+  "username": "SYSTEM",
+  "message": "Service entered the running state"
+ },
+ {
+  "timestamp": 1773120274,
+  "host": "db01",
+  "event_id": 1001,
+  "event_type": "package_update",
+  "username": "root",
+  "message": "Package index refreshed"
+ },
+ {
+  "timestamp": 1773120704,
+  "host": "db01",
+  "event_id": 1000,
+  "event_type": "cron_job",
+  "username": "root",
+  "message": "Scheduled job completed"
+ },
+ {
+  "timestamp": 1773123969,
+  "host": "web01",
+  "event_id": 1000,
+  "event_type": "cron_job",
+  "username": "root",
+  "message": "Scheduled job completed"
+ },
+ {
+  "timestamp": 1773126108,
+  "host": "web01",
+  "event_id": 1000,
+  "event_type": "cron_job",
+  "username": "root",
+  "message": "Scheduled job completed"
+ },
+ {
+  "timestamp": 1773127111,
+  "host": "dc01",
+  "event_id": 1001,
+  "event_type": "package_update",
+  "username": "root",
+  "message": "Package index refreshed"
+ },
+ {
+  "timestamp": 1773127208,
+  "host": "db01",
+  "event_id": 1000,
+  "event_type": "cron_job",
+  "username": "root",
+  "message": "Scheduled job completed"
+ },
+ {
+  "timestamp": 1773128404,
+  "host": "web01",
+  "event_id": 1001,
+  "event_type": "package_update",
+  "username": "root",
+  "message": "Package index refreshed"
+ },
+ {
+  "timestamp": 1773129603,
+  "host": "dc01",
+  "event_id": 4672,
+  "event_type": "special_privileges_assigned",
+  "username": "SYSTEM",
+  "message": "Special privileges assigned to new logon: SYSTEM"
+ },
+ {
+  "timestamp": 1773133499,
+  "host": "db01",
+  "event_id": 1001,
+  "event_type": "package_update",
+  "username": "root",
+  "message": "Package index refreshed"
+ },
+ {
+  "timestamp": 1773137720,
+  "host": "web01",
+  "event_id": 4670,
+  "event_type": "sudo",
+  "username": "admin",
+  "message": "admin : TTY=pts/1 ; USER=root ; COMMAND=/usr/bin/apt update"
+ },
+ {
+  "timestamp": 1773141151,
+  "host": "db01",
+  "event_id": 7036,
+  "event_type": "service_state_change",
+  "username": "SYSTEM",
+  "message": "Service entered the running state"
+ },
+ {
+  "timestamp": 1773141576,
+  "host": "web01",
+  "event_id": 7036,
+  "event_type": "service_state_change",
+  "username": "SYSTEM",
+  "message": "Service entered the running state"
+ },
+ {
+  "timestamp": 1773142304,
+  "host": "web01",
+  "event_id": 1001,
+  "event_type": "package_update",
+  "username": "root",
+  "message": "Package index refreshed"
+ },
+ {
+  "timestamp": 1773143549,
+  "host": "dc01",
+  "event_id": 7036,
+  "event_type": "service_state_change",
+  "username": "SYSTEM",
+  "message": "Service entered the running state"
+ },
+ {
+  "timestamp": 1773144003,
+  "host": "dc01",
+  "event_id": 4672,
+  "event_type": "special_privileges_assigned",
+  "username": "SYSTEM",
+  "message": "Special privileges assigned to new logon: SYSTEM"
+ },
+ {
+  "timestamp": 1773144088,
+  "host": "web01",
+  "event_id": 7036,
+  "event_type": "service_state_change",
+  "username": "SYSTEM",
+  "message": "Service entered the running state"
+ },
+ {
+  "timestamp": 1773146653,
+  "host": "dc01",
+  "event_id": 7036,
+  "event_type": "service_state_change",
+  "username": "SYSTEM",
+  "message": "Service entered the running state"
+ },
+ {
+  "timestamp": 1773151834,
+  "host": "web01",
+  "event_id": 7036,
+  "event_type": "service_state_change",
+  "username": "SYSTEM",
+  "message": "Service entered the running state"
+ },
+ {
+  "timestamp": 1773157224,
+  "host": "db01",
+  "event_id": 1001,
+  "event_type": "package_update",
+  "username": "root",
+  "message": "Package index refreshed"
+ },
+ {
+  "timestamp": 1773158403,
+  "host": "dc01",
+  "event_id": 4672,
+  "event_type": "special_privileges_assigned",
+  "username": "SYSTEM",
+  "message": "Special privileges assigned to new logon: SYSTEM"
+ },
+ {
+  "timestamp": 1773160924,
+  "host": "web01",
+  "event_id": 1001,
+  "event_type": "package_update",
+  "username": "root",
+  "message": "Package index refreshed"
+ },
+ {
+  "timestamp": 1773162445,
+  "host": "dc01",
+  "event_id": 1001,
+  "event_type": "package_update",
+  "username": "root",
+  "message": "Package index refreshed"
+ },
+ {
+  "timestamp": 1773162921,
+  "host": "web01",
+  "event_id": 7036,
+  "event_type": "service_state_change",
+  "username": "SYSTEM",
+  "message": "Service entered the running state"
+ },
+ {
+  "timestamp": 1773163232,
+  "host": "db01",
+  "event_id": 1000,
+  "event_type": "cron_job",
+  "username": "root",
+  "message": "Scheduled job completed"
+ },
+ {
+  "timestamp": 1773163600,
+  "host": "web01",
+  "event_id": 1001,
+  "event_type": "package_update",
+  "username": "root",
+  "message": "Package index refreshed"
+ },
+ {
+  "timestamp": 1773165176,
+  "host": "db01",
+  "event_id": 1000,
+  "event_type": "cron_job",
+  "username": "root",
+  "message": "Scheduled job completed"
+ },
+ {
+  "timestamp": 1773165835,
+  "host": "db01",
+  "event_id": 7036,
+  "event_type": "service_state_change",
+  "username": "SYSTEM",
+  "message": "Service entered the running state"
+ },
+ {
+  "timestamp": 1773169260,
+  "host": "dc01",
+  "event_id": 1001,
+  "event_type": "package_update",
+  "username": "root",
+  "message": "Package index refreshed"
+ },
+ {
+  "timestamp": 1773177550,
+  "host": "web01",
+  "event_id": 7036,
+  "event_type": "service_state_change",
+  "username": "SYSTEM",
+  "message": "Service entered the running state"
+ },
+ {
+  "timestamp": 1773178727,
+  "host": "web01",
+  "event_id": 1000,
+  "event_type": "cron_job",
+  "username": "root",
+  "message": "Scheduled job completed"
+ },
+ {
+  "timestamp": 1773179383,
+  "host": "dc01",
+  "event_id": 1001,
+  "event_type": "package_update",
+  "username": "root",
+  "message": "Package index refreshed"
+ },
+ {
+  "timestamp": 1773180361,
+  "host": "web01",
+  "event_id": 1001,
+  "event_type": "package_update",
+  "username": "root",
+  "message": "Package index refreshed"
+ },
+ {
+  "timestamp": 1773181351,
+  "host": "dc01",
+  "event_id": 1000,
+  "event_type": "cron_job",
+  "username": "root",
+  "message": "Scheduled job completed"
+ },
+ {
+  "timestamp": 1773182157,
+  "host": "web01",
+  "event_id": 1001,
+  "event_type": "package_update",
+  "username": "root",
+  "message": "Package index refreshed"
+ },
+ {
+  "timestamp": 1773182447,
+  "host": "dc01",
+  "event_id": 1001,
+  "event_type": "package_update",
+  "username": "root",
+  "message": "Package index refreshed"
+ }
+]
